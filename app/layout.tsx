@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://gostosa-cosmetics.groovy-gleam-7498.chatgpt.site'),
+  metadataBase: new URL('https://gostosa-cosmetics.iamjuanfilm.chatgpt.site'),
   title: 'Gostosa Cosmetics | Feel Gostosa',
   description: 'Maquillaje y skincare seleccionados para ti. Elige tus favoritos y pide fácilmente por WhatsApp.',
   openGraph: {
