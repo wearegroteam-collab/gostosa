@@ -30,7 +30,7 @@ const products: Product[] = [
   { id: 6, name: 'Brazilian 4 Play Travel Set', brand: 'Sol de Janeiro', price: 210000, image: '/product-6.jpg', category: 'Cuidado', description: 'Trío Cheirosa 62 con gel, Bum Bum Cream y bruma corporal.', variants: ['Kit Cheirosa 62'], badge: 'Kit' },
   { id: 7, name: 'The Jet Lag Essentials Set', brand: 'Summer Fridays', price: 210000, image: '/product-7.jpg', category: 'Cuidado', description: 'Rutina hidratante de viaje para recuperar una piel descansada.', variants: ['Set único'], badge: 'Kit' },
   { id: 8, name: 'Squeeze Me More Lip Balm Duo', brand: 'e.l.f.', price: 55000, image: '/product-8.jpg', category: 'Labios', description: 'Dúo de bálsamos nutritivos con aromas irresistibles.', variants: ['Bubblegum + Cherry', 'Mango + Watermelon'] },
-  { id: 9, name: 'Sheer For It Blush Tint', brand: 'e.l.f.', price: 40000, image: '/product-9.jpg', category: 'Rostro', description: 'Tinta modulable para dar color fresco a labios y mejillas.', variants: ['82320', '82321', '82322', '82323', '82324'], badge: '5 tonos' },
+  { id: 9, name: 'Sheer For It Blush Tint', brand: 'e.l.f.', price: 40000, image: '/product-9.jpg', category: 'Rostro', description: 'Tinta modulable para dar color fresco a labios y mejillas.', variants: ['Pink Positive', 'Cherry Cola', 'Orange Crush', 'Plums Up', 'Left on Red'], badge: '5 tonos' },
 ];
 
 const categories = ['Todos', 'Labios', 'Rostro', 'Cuidado', 'Sets'] as const;
@@ -150,10 +150,6 @@ export default function Home() {
       </header>
 
       <section id="inicio" className="hero-shell">
-        <div className="hero-image-wrap">
-          <Image src="/brand-banner.jpg" alt="Gostosa, Feel Gostosa. Cosméticos con inspiración cereza" fill priority sizes="100vw" className="object-cover" />
-          <div className="hero-shade" />
-        </div>
         <div className="hero-copy">
           <p className="eyebrow"><Sparkles aria-hidden="true" /> Belleza para sentirte tú</p>
           <h1>Tu nueva obsesión<br />de belleza.</h1>
