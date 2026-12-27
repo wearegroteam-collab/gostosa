@@ -12,6 +12,7 @@ type Product = {
   name: string;
   brand: string;
   price: number;
+  originalPrice?: number;
   image: string;
   category: 'Labios' | 'Rostro' | 'Cuidado' | 'Sets';
   description: string;
@@ -22,15 +23,15 @@ type Product = {
 type CartItem = Product & { variant: string; quantity: number };
 
 const products: Product[] = [
-  { id: 1, name: 'ShineOn Lip Jelly', brand: 'Tower 28', price: 110000, image: '/product-1.jpg', category: 'Labios', description: 'Brillo labial hidratante con acabado jugoso y luminoso.', variants: ['Coconut', 'Sesame'], badge: 'Favorito' },
-  { id: 2, name: 'Flawless Face & Eye Brush Set', brand: 'e.l.f.', price: 110000, image: '/product-2.jpg', category: 'Sets', description: 'Set de 6 brochas esenciales para rostro y ojos.', variants: ['Set único'] },
-  { id: 3, name: 'Lip Liner', brand: 'Sephora Collection', price: 84000, image: '/product-3.jpg', category: 'Labios', description: 'Delineador cremoso para definir y realzar los labios.', variants: ['Tono 05', 'Tono 11', 'Tono 18'] },
+  { id: 1, name: 'ShineOn Lip Jelly', brand: 'Tower 28', price: 90000, originalPrice: 110000, image: '/product-1.jpg', category: 'Labios', description: 'Brillo labial hidratante con acabado jugoso y luminoso.', variants: ['Coconut', 'Sesame'], badge: 'Favorito' },
+  { id: 2, name: 'Flawless Face & Eye Brush Set', brand: 'e.l.f.', price: 90000, originalPrice: 110000, image: '/product-2.jpg', category: 'Sets', description: 'Set de 6 brochas esenciales para rostro y ojos.', variants: ['Set único'] },
+  { id: 3, name: 'Lip Liner', brand: 'Sephora Collection', price: 65000, originalPrice: 84000, image: '/product-3.jpg', category: 'Labios', description: 'Delineador cremoso para definir y realzar los labios.', variants: ['Tono 05', 'Tono 11', 'Tono 18'] },
   { id: 4, name: 'Cream Glide Lip Liner', brand: 'e.l.f.', price: 20000, image: '/product-4.jpg', category: 'Labios', description: 'Lápiz suave de alta pigmentación en cinco tonos esenciales.', variants: ['Negro', 'Terracota', 'Nude', 'Vino', 'Café'], badge: 'Precio especial' },
-  { id: 5, name: 'Halo Glow Silky Powder Highlighter', brand: 'e.l.f.', price: 65000, image: '/product-5.jpg', category: 'Rostro', description: 'Iluminador sedoso con microbrillos para un glow de cristal.', variants: ["Flamin' Gold", 'Soft Pearl Era'] },
-  { id: 6, name: 'Brazilian 4 Play Travel Set', brand: 'Sol de Janeiro', price: 210000, image: '/product-6.jpg', category: 'Cuidado', description: 'Trío Cheirosa 62 con gel, Bum Bum Cream y bruma corporal.', variants: ['Kit Cheirosa 62'], badge: 'Kit' },
-  { id: 7, name: 'The Jet Lag Essentials Set', brand: 'Summer Fridays', price: 210000, image: '/product-7.jpg', category: 'Cuidado', description: 'Rutina hidratante de viaje para recuperar una piel descansada.', variants: ['Set único'], badge: 'Kit' },
-  { id: 8, name: 'Squeeze Me More Lip Balm Duo', brand: 'e.l.f.', price: 55000, image: '/product-8.jpg', category: 'Labios', description: 'Dúo de bálsamos nutritivos con aromas irresistibles.', variants: ['Bubblegum + Cherry', 'Mango + Watermelon'] },
-  { id: 9, name: 'Sheer For It Blush Tint', brand: 'e.l.f.', price: 40000, image: '/product-9.jpg', category: 'Rostro', description: 'Tinta modulable para dar color fresco a labios y mejillas.', variants: ['Pink Positive', 'Cherry Cola', 'Orange Crush', 'Plums Up', 'Left on Red'], badge: '5 tonos' },
+  { id: 5, name: 'Halo Glow Silky Powder Highlighter', brand: 'e.l.f.', price: 55000, originalPrice: 65000, image: '/product-5.jpg', category: 'Rostro', description: 'Iluminador sedoso con microbrillos para un glow de cristal.', variants: ["Flamin' Gold", 'Soft Pearl Era'] },
+  { id: 6, name: 'Brazilian 4 Play Travel Set', brand: 'Sol de Janeiro', price: 180000, originalPrice: 210000, image: '/product-6.jpg', category: 'Cuidado', description: 'Trío Cheirosa 62 con gel, Bum Bum Cream y bruma corporal.', variants: ['Kit Cheirosa 62'], badge: 'Kit' },
+  { id: 7, name: 'The Jet Lag Essentials Set', brand: 'Summer Fridays', price: 180000, originalPrice: 210000, image: '/product-7.jpg', category: 'Cuidado', description: 'Rutina hidratante de viaje para recuperar una piel descansada.', variants: ['Set único'], badge: 'Kit' },
+  { id: 8, name: 'Squeeze Me More Lip Balm Duo', brand: 'e.l.f.', price: 45000, originalPrice: 55000, image: '/product-8.jpg', category: 'Labios', description: 'Dúo de bálsamos nutritivos con aromas irresistibles.', variants: ['Bubblegum + Cherry', 'Mango + Watermelon'] },
+  { id: 9, name: 'Sheer For It Blush Tint', brand: 'e.l.f.', price: 35000, originalPrice: 40000, image: '/product-9.jpg', category: 'Rostro', description: 'Tinta modulable para dar color fresco a labios y mejillas.', variants: ['Pink Positive', 'Cherry Cola', 'Orange Crush', 'Plums Up', 'Left on Red'], badge: '5 tonos' },
 ];
 
 const categories = ['Todos', 'Labios', 'Rostro', 'Cuidado', 'Sets'] as const;
@@ -127,7 +128,7 @@ export default function Home() {
   function whatsappUrl() {
     const lines = cart.map((item) => `• ${item.brand} ${item.name} — ${item.variant} — ${item.quantity} x ${formatCOP(item.price)}`);
     const message = ['Hola, Gostosa 💋 Quiero realizar este pedido:', '', ...lines, '', `Total: ${formatCOP(total)} COP`, '', '¿Me confirmas disponibilidad, por favor?'].join('\n');
-    return `https://wa.me/573184001433?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/573008137508?text=${encodeURIComponent(message)}`;
   }
 
   return (
@@ -185,7 +186,18 @@ export default function Home() {
               </div>
               <div className="product-info">
                 <p className="product-brand">{product.brand}</p>
-                <div className="product-title-row"><h3>{product.name}</h3><strong>{formatCOP(product.price)}</strong></div>
+                <div className="product-title-row">
+                  <h3>{product.name}</h3>
+                  <div className="product-prices">
+                    {product.originalPrice && (
+                      <del><span className="sr-only">Antes: </span>{formatCOP(product.originalPrice)}</del>
+                    )}
+                    <strong>
+                      {product.originalPrice && <span className="sr-only">Ahora: </span>}
+                      {formatCOP(product.price)}
+                    </strong>
+                  </div>
+                </div>
                 <p className="product-description">{product.description}</p>
                 <fieldset>
                   <legend>{product.variants.length > 1 ? 'Elige tu opción' : 'Presentación'}</legend>
