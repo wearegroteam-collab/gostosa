@@ -2,9 +2,10 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { Check, MessageCircle, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
+import { Check, MessageCircle, Minus, Plus, ShoppingBag, Trash2, X, ZoomIn } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 
 type Product = {
@@ -168,9 +169,7 @@ export default function Home() {
         <div className="product-grid">
           {visibleProducts.map((product) => (
             <article className="product-card" key={product.id}>
-              <div className="product-image">
-                <Image src={product.image} alt={`${product.brand} ${product.name}`} fill sizes="(max-width: 900px) 48vw, 390px" className="object-cover" />
-              </div>
+              <ProductPhoto product={product} />
               <div className="product-info">
                 <p className="product-brand">{product.brand}</p>
                 <div className="product-details">
@@ -223,6 +222,30 @@ export default function Home() {
         </Sheet>
       )}
     </div>
+  );
+}
+
+function ProductPhoto({ product }: { product: Product }) {
+  const name = `${product.brand} ${product.name}`;
+
+  return (
+    <Dialog>
+      <DialogTrigger className="product-image" aria-label={`Ampliar foto de ${name}`}>
+        <Image src={product.image} alt="" fill sizes="(max-width: 900px) 48vw, 390px" className="object-cover" />
+        <span className="photo-zoom-icon" aria-hidden="true"><ZoomIn /></span>
+      </DialogTrigger>
+      <DialogContent className="product-photo-dialog" showCloseButton={false}>
+        <div className="product-photo-header">
+          <DialogTitle className="leading-snug">{name}</DialogTitle>
+          <DialogClose render={<Button variant="outline" size="icon" className="size-11 shrink-0 rounded-full" />} aria-label="Cerrar foto">
+            <X aria-hidden="true" />
+          </DialogClose>
+        </div>
+        <div className="product-photo-full">
+          <Image src={product.image} alt={`Foto completa de ${name}`} fill sizes="(max-width: 740px) calc(100vw - 3rem), 680px" className="object-contain" />
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
