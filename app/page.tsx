@@ -1,8 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useMemo, useState } from 'react';
-import { Check, ChevronDown, Minus, Plus, ShoppingBag, Sparkles, Trash2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, MessageCircle, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -17,35 +17,39 @@ type Product = {
   category: 'Labios' | 'Rostro' | 'Cuidado' | 'Sets';
   description: string;
   variants: string[];
-  badge?: string;
 };
 
 type CartItem = Product & { variant: string; quantity: number };
 
 const products: Product[] = [
-  { id: 1, name: 'ShineOn Lip Jelly', brand: 'Tower 28', price: 90000, originalPrice: 110000, image: '/product-1.jpg', category: 'Labios', description: 'Brillo labial hidratante con acabado jugoso y luminoso.', variants: ['Coconut', 'Sesame'], badge: 'Favorito' },
+  { id: 1, name: 'ShineOn Lip Jelly', brand: 'Tower 28', price: 90000, originalPrice: 110000, image: '/product-1.jpg', category: 'Labios', description: 'Brillo labial hidratante con acabado jugoso y luminoso.', variants: ['Coconut', 'Sesame'] },
   { id: 2, name: 'Flawless Face & Eye Brush Set', brand: 'e.l.f.', price: 90000, originalPrice: 110000, image: '/product-2.jpg', category: 'Sets', description: 'Set de 6 brochas esenciales para rostro y ojos.', variants: ['Set único'] },
   { id: 3, name: 'Lip Liner', brand: 'Sephora Collection', price: 65000, originalPrice: 84000, image: '/product-3.jpg', category: 'Labios', description: 'Delineador cremoso para definir y realzar los labios.', variants: ['Tono 05', 'Tono 11', 'Tono 18'] },
-  { id: 4, name: 'Cream Glide Lip Liner', brand: 'e.l.f.', price: 20000, image: '/product-4.jpg', category: 'Labios', description: 'Lápiz suave de alta pigmentación en cinco tonos esenciales.', variants: ['Negro', 'Terracota', 'Nude', 'Vino', 'Café'], badge: 'Precio especial' },
+  { id: 4, name: 'Cream Glide Lip Liner', brand: 'e.l.f.', price: 20000, image: '/product-4.jpg', category: 'Labios', description: 'Lápiz suave de alta pigmentación en cinco tonos esenciales.', variants: ['Negro', 'Terracota', 'Nude', 'Vino', 'Café'] },
   { id: 5, name: 'Halo Glow Silky Powder Highlighter', brand: 'e.l.f.', price: 55000, originalPrice: 65000, image: '/product-5.jpg', category: 'Rostro', description: 'Iluminador sedoso con microbrillos para un glow de cristal.', variants: ["Flamin' Gold", 'Soft Pearl Era'] },
-  { id: 6, name: 'Brazilian 4 Play Travel Set', brand: 'Sol de Janeiro', price: 180000, originalPrice: 210000, image: '/product-6.jpg', category: 'Cuidado', description: 'Trío Cheirosa 62 con gel, Bum Bum Cream y bruma corporal.', variants: ['Kit Cheirosa 62'], badge: 'Kit' },
-  { id: 7, name: 'The Jet Lag Essentials Set', brand: 'Summer Fridays', price: 180000, originalPrice: 210000, image: '/product-7.jpg', category: 'Cuidado', description: 'Rutina hidratante de viaje para recuperar una piel descansada.', variants: ['Set único'], badge: 'Kit' },
+  { id: 6, name: 'Brazilian 4 Play Travel Set', brand: 'Sol de Janeiro', price: 180000, originalPrice: 210000, image: '/product-6.jpg', category: 'Cuidado', description: 'Trío Cheirosa 62 con gel, Bum Bum Cream y bruma corporal.', variants: ['Kit Cheirosa 62'] },
+  { id: 7, name: 'The Jet Lag Essentials Set', brand: 'Summer Fridays', price: 180000, originalPrice: 210000, image: '/product-7.jpg', category: 'Cuidado', description: 'Rutina hidratante de viaje para recuperar una piel descansada.', variants: ['Set único'] },
   { id: 8, name: 'Squeeze Me More Lip Balm Duo', brand: 'e.l.f.', price: 45000, originalPrice: 55000, image: '/product-8.jpg', category: 'Labios', description: 'Dúo de bálsamos nutritivos con aromas irresistibles.', variants: ['Bubblegum + Cherry', 'Mango + Watermelon'] },
-  { id: 9, name: 'Sheer For It Blush Tint', brand: 'e.l.f.', price: 35000, originalPrice: 40000, image: '/product-9.jpg', category: 'Rostro', description: 'Tinta modulable para dar color fresco a labios y mejillas.', variants: ['Pink Positive', 'Cherry Cola', 'Orange Crush', 'Plums Up', 'Left on Red'], badge: '5 tonos' },
+  { id: 9, name: 'Sheer For It Blush Tint', brand: 'e.l.f.', price: 35000, originalPrice: 40000, image: '/product-9.jpg', category: 'Rostro', description: 'Tinta modulable para dar color fresco a labios y mejillas.', variants: ['Pink Positive', 'Cherry Cola', 'Orange Crush', 'Plums Up', 'Left on Red'] },
 ];
 
 const categories = ['Todos', 'Labios', 'Rostro', 'Cuidado', 'Sets'] as const;
 const formatCOP = (value: number) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(value);
+const whatsapp = 'https://wa.me/573008137508';
+const contactUrl = `${whatsapp}?text=${encodeURIComponent('Hola, Gostosa. Quisiera consultar la disponibilidad de un producto.')}`;
 
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>('Todos');
   const [selectedVariants, setSelectedVariants] = useState<Record<number, string>>(Object.fromEntries(products.map((product) => [product.id, product.variants[0]])));
   const [cart, setCart] = useState<CartItem[]>([]);
   const [addedId, setAddedId] = useState<number | null>(null);
+  const feedbackTimer = useRef<number | undefined>(undefined);
 
-  const visibleProducts = useMemo(() => activeCategory === 'Todos' ? products : products.filter((product) => product.category === activeCategory), [activeCategory]);
+  const visibleProducts = activeCategory === 'Todos' ? products : products.filter((product) => product.category === activeCategory);
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  useEffect(() => () => window.clearTimeout(feedbackTimer.current), []);
 
   useEffect(() => {
     const context = (document as Document & { modelContext?: { registerTool: (tool: Record<string, unknown>, options?: { signal?: AbortSignal }) => void | Promise<void> } }).modelContext;
@@ -114,7 +118,8 @@ export default function Home() {
       return [...current, { ...product, variant, quantity: 1 }];
     });
     setAddedId(product.id);
-    window.setTimeout(() => setAddedId(null), 1200);
+    window.clearTimeout(feedbackTimer.current);
+    feedbackTimer.current = window.setTimeout(() => setAddedId(null), 1200);
   }
 
   function changeQuantity(id: number, variant: string, delta: number) {
@@ -127,48 +132,31 @@ export default function Home() {
 
   function whatsappUrl() {
     const lines = cart.map((item) => `• ${item.brand} ${item.name} — ${item.variant} — ${item.quantity} x ${formatCOP(item.price)}`);
-    const message = ['Hola, Gostosa 💋 Quiero realizar este pedido:', '', ...lines, '', `Total: ${formatCOP(total)} COP`, '', '¿Me confirmas disponibilidad, por favor?'].join('\n');
-    return `https://wa.me/573008137508?text=${encodeURIComponent(message)}`;
+    const message = ['Hola, Gostosa 💋 Quiero realizar este pedido:', '', ...lines, '', `Subtotal de productos: ${formatCOP(total)} COP`, '', '¿Me confirmas disponibilidad y envío, por favor?'].join('\n');
+    return `${whatsapp}?text=${encodeURIComponent(message)}`;
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
-      <div className="announcement">Envíos en Colombia ✦ Compra fácil por WhatsApp</div>
-
+    <div id="inicio" className="storefront min-h-screen">
       <header className="site-header">
-        <a className="wordmark" href="#inicio" aria-label="Gostosa, ir al inicio">GOSTOSA<span>✦</span></a>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
-          <a href="#productos">Productos</a>
-          <a href="#como-comprar">Cómo comprar</a>
-          <a href="https://instagram.com/gostosa.cosmetics" target="_blank" rel="noreferrer">Instagram</a>
-        </nav>
-        <Sheet>
-          <SheetTrigger render={<Button variant="outline" className="cart-trigger h-11 rounded-full border-[#d7bfb5] bg-[#fffaf4] px-4 text-[#5b1a1e]" />}>
-            <ShoppingBag aria-hidden="true" /><span className="hidden sm:inline">Mi bolsa</span><span className="cart-count">{itemCount}</span>
-          </SheetTrigger>
-          <CartPanel cart={cart} total={total} changeQuantity={changeQuantity} removeItem={removeItem} whatsappUrl={whatsappUrl} />
-        </Sheet>
+        <div className="header-inner">
+          <a className="wordmark" href="#inicio" aria-label="Gostosa, ir al inicio">GOSTOSA<span aria-hidden="true">✦</span></a>
+          <a className="contact-link" href={contactUrl} target="_blank" rel="noreferrer">
+            <MessageCircle aria-hidden="true" /> WhatsApp
+          </a>
+          <Sheet>
+            <SheetTrigger aria-label={`Mi bolsa, ${itemCount} productos`} render={<Button variant="outline" className="cart-trigger h-11 rounded-full px-3 sm:px-4" />}>
+              <ShoppingBag aria-hidden="true" /><span className="hidden sm:inline">Mi bolsa</span><span className="cart-count" aria-hidden="true">{itemCount}</span>
+            </SheetTrigger>
+            <CartPanel cart={cart} total={total} changeQuantity={changeQuantity} removeItem={removeItem} whatsappUrl={whatsappUrl} />
+          </Sheet>
+        </div>
       </header>
 
-      <section id="inicio" className="hero-shell">
-        <div className="hero-copy">
-          <p className="eyebrow"><Sparkles aria-hidden="true" /> Belleza para sentirte tú</p>
-          <h1>Tu nueva obsesión<br />de belleza.</h1>
-          <p>Descubre maquillaje y skincare elegidos para hacerte brillar todos los días.</p>
-          <a className="hero-button" href="#productos">Ver colección <ChevronDown aria-hidden="true" /></a>
-        </div>
-      </section>
-
-      <section className="benefits" aria-label="Beneficios">
-        <p><span>01</span> Productos seleccionados</p>
-        <p><span>02</span> Atención personalizada</p>
-        <p><span>03</span> Pedido directo por WhatsApp</p>
-      </section>
-
-      <section id="productos" className="catalog-section">
+      <main id="productos" className="catalog-section">
         <div className="section-heading">
-          <div><p className="eyebrow">El beauty drop</p><h2>Escoge tu favorito</h2></div>
-          <p className="section-note">9 productos seleccionados para elevar tu rutina.</p>
+          <h1>Maquillaje y skincare</h1>
+          <p>Arma tu pedido. Te confirmamos disponibilidad y envío por WhatsApp.</p>
         </div>
 
         <div className="category-tabs" role="group" aria-label="Filtrar productos por categoría">
@@ -181,12 +169,11 @@ export default function Home() {
           {visibleProducts.map((product) => (
             <article className="product-card" key={product.id}>
               <div className="product-image">
-                <Image src={product.image} alt={`${product.brand} ${product.name}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
-                {product.badge && <span className="product-badge">{product.badge}</span>}
+                <Image src={product.image} alt={`${product.brand} ${product.name}`} fill sizes="(max-width: 900px) 48vw, 390px" className="object-cover" />
               </div>
               <div className="product-info">
                 <p className="product-brand">{product.brand}</p>
-                <div className="product-title-row">
+                <div className="product-details">
                   <h3>{product.name}</h3>
                   <div className="product-prices">
                     {product.originalPrice && (
@@ -199,38 +186,31 @@ export default function Home() {
                   </div>
                 </div>
                 <p className="product-description">{product.description}</p>
-                <fieldset>
-                  <legend>{product.variants.length > 1 ? 'Elige tu opción' : 'Presentación'}</legend>
-                  <div className="variant-list">
-                    {product.variants.map((variant) => (
-                      <button key={variant} type="button" className={selectedVariants[product.id] === variant ? 'selected' : ''} onClick={() => setSelectedVariants((current) => ({ ...current, [product.id]: variant }))}>
-                        {selectedVariants[product.id] === variant && <Check aria-hidden="true" />}{variant}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-                <Button onClick={() => addToCart(product)} className="add-button h-12 w-full rounded-full text-[0.78rem] font-bold uppercase tracking-[0.12em]">
-                  {addedId === product.id ? <><Check aria-hidden="true" /> Agregado</> : <><Plus aria-hidden="true" /> Agregar a mi bolsa</>}
+                {product.variants.length > 1 && (
+                  <label className="variant-select">
+                    <span className="sr-only">Opción para {product.name}</span>
+                    <select value={selectedVariants[product.id]} onChange={(event) => {
+                      const variant = event.target.value;
+                      setSelectedVariants((current) => ({ ...current, [product.id]: variant }));
+                    }}>
+                      {product.variants.map((variant) => <option key={variant}>{variant}</option>)}
+                    </select>
+                  </label>
+                )}
+                <Button onClick={() => addToCart(product)} aria-label={`Agregar ${product.name} a la bolsa`} className="add-button h-11 w-full rounded-full font-bold">
+                  {addedId === product.id ? <><Check aria-hidden="true" /> Agregado</> : <><Plus aria-hidden="true" /> Agregar</>}
                 </Button>
               </div>
             </article>
           ))}
         </div>
-      </section>
-
-      <section id="como-comprar" className="how-section">
-        <div className="how-copy"><p className="eyebrow">Así de fácil</p><h2>Elige. Confirma.<br />Siéntete Gostosa.</h2></div>
-        <ol>
-          <li><span>1</span><div><strong>Selecciona</strong><p>Agrega tus productos, tonos y cantidades.</p></div></li>
-          <li><span>2</span><div><strong>Revisa tu bolsa</strong><p>Confirma que todo esté justo como lo quieres.</p></div></li>
-          <li><span>3</span><div><strong>Escríbenos</strong><p>Envía el pedido listo por WhatsApp y coordinamos contigo.</p></div></li>
-        </ol>
-      </section>
+        <p className="sr-only" role="status">{addedId !== null ? `Producto agregado. ${itemCount} en tu bolsa.` : ''}</p>
+      </main>
 
       <footer>
         <a className="wordmark footer-wordmark" href="#inicio">GOSTOSA<span>✦</span></a>
         <p>Feel Gostosa.</p>
-        <a href="https://instagram.com/gostosa.cosmetics" target="_blank" rel="noreferrer"><span aria-hidden="true">@</span> @gostosa.cosmetics</a>
+        <a href="https://instagram.com/gostosa.cosmetics" target="_blank" rel="noreferrer">@gostosa.cosmetics</a>
         <small>© 2026 Gostosa Cosmetics</small>
       </footer>
 
@@ -242,7 +222,7 @@ export default function Home() {
           <CartPanel cart={cart} total={total} changeQuantity={changeQuantity} removeItem={removeItem} whatsappUrl={whatsappUrl} />
         </Sheet>
       )}
-    </main>
+    </div>
   );
 }
 
@@ -281,7 +261,7 @@ function CartPanel({ cart, total, changeQuantity, removeItem, whatsappUrl }: {
         ))}
       </div>
       <SheetFooter className="border-t border-[#ecd9ce] bg-[#fff7ef] px-6 py-6">
-        <div className="total-row"><span>Total</span><strong>{formatCOP(total)}</strong></div>
+        <div className="total-row"><span>Subtotal</span><strong>{formatCOP(total)}</strong></div>
         <p className="cart-help">La disponibilidad y el envío se confirman por WhatsApp.</p>
         {cart.length > 0 && <a className="whatsapp-button" href={whatsappUrl()} target="_blank" rel="noreferrer">Pedir por WhatsApp</a>}
       </SheetFooter>
