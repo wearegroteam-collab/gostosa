@@ -26,7 +26,17 @@ const products: Product[] = [
   { id: 1, name: 'ShineOn Lip Jelly', brand: 'Tower 28', price: 90000, originalPrice: 110000, image: '/product-1.jpg', category: 'Labios', description: 'Brillo labial hidratante con acabado jugoso y luminoso.', variants: ['Coconut', 'Sesame'] },
   { id: 2, name: 'Flawless Face & Eye Brush Set', brand: 'e.l.f.', price: 90000, originalPrice: 110000, image: '/product-2.jpg', category: 'Sets', description: 'Set de 6 brochas esenciales para rostro y ojos.', variants: ['Set único'] },
   { id: 3, name: 'Lip Liner', brand: 'Sephora Collection', price: 65000, originalPrice: 84000, image: '/product-3.jpg', category: 'Labios', description: 'Delineador cremoso para definir y realzar los labios.', variants: ['Tono 05', 'Tono 11', 'Tono 18'] },
-  { id: 4, name: 'Cream Glide Lip Liner', brand: 'e.l.f.', price: 20000, image: '/product-4.jpg', category: 'Labios', description: 'Lápiz suave de alta pigmentación en cinco tonos esenciales.', variants: ['Negro', 'Terracota', 'Nude', 'Vino', 'Café'] },
+  {
+    id: 4,
+    name: 'Cream Glide Lip Liner',
+    brand: 'e.l.f.',
+    price: 20000,
+    image: '/product-4.jpg',
+    category: 'Labios',
+    description: 'Lápiz suave de alta pigmentación en cinco tonos esenciales.',
+    // Los tonos siguen el orden de la foto, de izquierda a derecha.
+    variants: ['Dark Cocoa', 'Cinnamatic', 'Truth or Bare', 'Mauve Aside', 'Espresso Martini'],
+  },
   { id: 5, name: 'Halo Glow Silky Powder Highlighter', brand: 'e.l.f.', price: 55000, originalPrice: 65000, image: '/product-5.jpg', category: 'Rostro', description: 'Iluminador sedoso con microbrillos para un glow de cristal.', variants: ["Flamin' Gold", 'Soft Pearl Era'] },
   { id: 6, name: 'Brazilian 4 Play Travel Set', brand: 'Sol de Janeiro', price: 180000, originalPrice: 210000, image: '/product-6.jpg', category: 'Cuidado', description: 'Trío Cheirosa 62 con gel, Bum Bum Cream y bruma corporal.', variants: ['Kit Cheirosa 62'] },
   { id: 7, name: 'The Jet Lag Essentials Set', brand: 'Summer Fridays', price: 180000, originalPrice: 210000, image: '/product-7.jpg', category: 'Cuidado', description: 'Rutina hidratante de viaje para recuperar una piel descansada.', variants: ['Set único'] },
